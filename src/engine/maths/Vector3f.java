@@ -1,7 +1,7 @@
 package engine.maths;
 
 public class Vector3f {
-	private float x, y, z;
+	public float x, y, z;
 	
 	public Vector3f(float x, float y, float z) {
 		this.x = x;
@@ -16,25 +16,25 @@ public class Vector3f {
 	}
 	
 	public static Vector3f add(Vector3f vector1, Vector3f vector2) {
-		return new Vector3f(vector1.getX() + vector2.getX(), vector1.getY() + vector2.getY(), vector1.getZ() + vector2.getZ());
+		return new Vector3f(vector1.x + vector2.x, vector1.y + vector2.y, vector1.z + vector2.z);
 	}
 	
 	public static Vector3f subtract(Vector3f vector1, Vector3f vector2) {
-		return new Vector3f(vector1.getX() - vector2.getX(), vector1.getY() - vector2.getY(), vector1.getZ() - vector2.getZ());
+		return new Vector3f(vector1.x - vector2.x, vector1.y - vector2.y, vector1.z - vector2.z);
 	}
 	
 	public static Vector3f multiply(Vector3f vector1, Vector3f vector2) {
-		return new Vector3f(vector1.getX() * vector2.getX(), vector1.getY() * vector2.getY(), vector1.getZ() * vector2.getZ());
+		return new Vector3f(vector1.x * vector2.x, vector1.y * vector2.y, vector1.z * vector2.z);
 	}
 	public static Vector3f multiply(Vector3f vector1, float t) {
-		return new Vector3f(vector1.getX() * t, vector1.getY() * t, vector1.getZ() * t);
+		return new Vector3f(vector1.x * t, vector1.y * t, vector1.z * t);
 	}
 	public static Vector3f divide(Vector3f vector1, Vector3f vector2) {
-		return new Vector3f(vector1.getX() / vector2.getX(), vector1.getY() / vector2.getY(), vector1.getZ() / vector2.getZ());
+		return new Vector3f(vector1.x / vector2.x, vector1.y / vector2.y, vector1.z / vector2.z);
 	}
 	
 	public static float length(Vector3f vector) {
-		return (float) Math.sqrt(vector.getX() * vector.getX() + vector.getY() * vector.getY() + vector.getZ() * vector.getZ());
+		return (float) Math.sqrt(vector.x * vector.x + vector.y * vector.y + vector.z * vector.z);
 	}
 	
 	public static Vector3f normalize(Vector3f vector) {
@@ -43,18 +43,18 @@ public class Vector3f {
 	}
 	
 	public static float dot(Vector3f vector1, Vector3f vector2) {
-		return vector1.getX() * vector2.getX() + vector1.getY() * vector2.getY() + vector1.getZ() * vector2.getZ();
+		return vector1.x * vector2.x + vector1.y * vector2.y + vector1.z * vector2.z;
 	}
 
 	public static float Magnitude(Vector3f vector) {
-		return (float) Math.sqrt(vector.getX() * vector.getX() + vector.getY() * vector.getY() + vector.getZ() * vector.getZ());
+		return (float) Math.sqrt(vector.x * vector.x + vector.y * vector.y + vector.z * vector.z);
 	}
 
     public static Vector3f lerp(Vector3f vector1, Vector3f vector2, float t) {
         Vector3f ret = new Vector3f(
-                util.lerp(vector1.getX(), vector2.getX(), t),
-                util.lerp(vector1.getY(), vector2.getY(), t),
-                util.lerp(vector1.getZ(), vector2.getZ(), t)
+                util.lerp(vector1.x, vector2.x, t),
+                util.lerp(vector1.y, vector2.y, t),
+                util.lerp(vector1.z, vector2.z, t)
         );
 
         return ret;

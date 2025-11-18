@@ -29,7 +29,7 @@ public class Material {
 	}
 
 	public Material(Vector4f rgba) {
-		this.color3 = new Vector3f(rgba.getX(), rgba.getY(), rgba.getZ());
+		this.color3 = new Vector3f(rgba.x, rgba.y, rgba.z);
 		this.alpha = rgba.getW();
 	}
 
@@ -45,9 +45,9 @@ public class Material {
 		width = 1;
 		height = 1;
 
-		byte r = (byte) (Math.max(0, Math.min(1, color3.getX())) * 255);
-		byte g = (byte) (Math.max(0, Math.min(1, color3.getY())) * 255);
-		byte b = (byte) (Math.max(0, Math.min(1, color3.getZ())) * 255);
+		byte r = (byte) (Math.max(0, Math.min(1, color3.x)) * 255);
+		byte g = (byte) (Math.max(0, Math.min(1, color3.y)) * 255);
+		byte b = (byte) (Math.max(0, Math.min(1, color3.z)) * 255);
 		byte a = (byte) (Math.max(0, Math.min(1, alpha)) * 255);
 
 		ByteBuffer pixelData = MemoryUtil.memAlloc(4);

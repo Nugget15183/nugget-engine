@@ -1,7 +1,7 @@
 package engine.maths;
 
 public class Vector4f {
-    private float x, y, z, w;
+    public float x, y, z, w;
 
     public Vector4f() {
         this.x = 0;
@@ -24,7 +24,6 @@ public class Vector4f {
         this.w = other.w;
     }
 
-    // Getters
     public float getX() {
         return x;
     }
@@ -41,7 +40,6 @@ public class Vector4f {
         return w;
     }
 
-    // Setters
     public void setX(float x) {
         this.x = x;
     }
@@ -65,7 +63,6 @@ public class Vector4f {
         this.w = w;
     }
 
-    // Math operations
     public static Vector4f add(Vector4f left, Vector4f right) {
         return new Vector4f(left.x + right.x, left.y + right.y, left.z + right.z, left.w + right.w);
     }
@@ -106,7 +103,6 @@ public class Vector4f {
         return new Vector4f(-x, -y, -z, -w);
     }
 
-    // Utility methods
     public Vector3f toVector3f() {
         return new Vector3f(x, y, z);
     }
