@@ -1,9 +1,8 @@
 package engine.objects;
 
-import engine.graphics.Material;
 import engine.graphics.Mesh;
-import engine.maths.Random;
-import engine.maths.Vector3f;
+import engine.math.Random;
+import engine.math.Vector3f;
 import engine.objects.settings.ObjectSettings;
 import engine.objects.settings.ParticleEmitterSettings;
 import main.Managers.MeshManager;

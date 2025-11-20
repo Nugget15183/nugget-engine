@@ -1,4 +1,4 @@
-package engine.maths;
+package engine.math;
 
 public class Random {
     private static java.util.Random random = new java.util.Random();

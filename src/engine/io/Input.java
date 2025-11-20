@@ -1,6 +1,6 @@
 package engine.io;
 
-import engine.maths.Vector2f;
+import engine.math.Vector2f;
 import main.Main;
 import org.lwjgl.glfw.GLFW;
 import org.lwjgl.glfw.GLFWCursorPosCallback;
@@ -10,7 +10,6 @@ import org.lwjgl.glfw.GLFWScrollCallback;
 
 import java.util.concurrent.Executors;
 import java.util.concurrent.ScheduledExecutorService;
-import java.util.concurrent.TimeUnit;
 
 public class Input {
 	static ScheduledExecutorService executorService = Executors.newSingleThreadScheduledExecutor();

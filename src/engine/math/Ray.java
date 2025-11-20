@@ -1,4 +1,4 @@
-package engine.maths;
+package engine.math;
 
 public class Ray {
     private Vector3f origin;

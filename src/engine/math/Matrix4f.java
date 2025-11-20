@@ -1,4 +1,4 @@
-package engine.maths;
+package engine.math;
 
 import java.util.Arrays;
 

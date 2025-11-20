@@ -9,14 +9,13 @@ import org.lwjgl.assimp.Assimp;
 import engine.graphics.Material;
 import engine.graphics.Mesh;
 import engine.graphics.Vertex;
-import engine.maths.Vector2f;
-import engine.maths.Vector3f;
+import engine.math.Vector2f;
+import engine.math.Vector3f;
 
 import java.io.File;
 import java.io.FileOutputStream;
 import java.io.IOException;
 import java.io.InputStream;
-import java.nio.file.Files;
 
 public class ModelLoader {
 	public static Mesh loadModel(String filePath, Material material) {

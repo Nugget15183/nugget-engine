@@ -1,6 +1,7 @@
 package main;
 
 import engine.graphics.DebugRenderer;
+import engine.gui.GuiRenderer;
 import main.Managers.EventListenerManager;
 import main.Managers.MeshManager;
 import main.Managers.Physics;
@@ -11,7 +12,7 @@ import engine.graphics.Renderer;
 import engine.graphics.Shader;
 import engine.io.Input;
 import engine.io.Window;
-import engine.maths.Vector3f;
+import engine.math.Vector3f;
 import engine.objects.Camera;
 import org.lwjgl.opengl.GL11;
 
@@ -20,6 +21,8 @@ public class Main implements Runnable {
     public Window window;
     public Renderer renderer;
     public Shader shader;
+    public Shader uiShader;
+    public GuiRenderer guiRenderer;
 
     public final int WIDTH = 1280, HEIGHT = 760;
 
@@ -31,12 +34,12 @@ public class Main implements Runnable {
     public MeshManager meshManager = new MeshManager();
     public EventListenerManager eventListenerManager = new EventListenerManager();
     public DebugRenderer debugRenderer = new DebugRenderer();
-
     public Physics PhysicsManager = new Physics();
 
-    private final Vector3f spawnPos = new Vector3f(8, 50, 0);
 
-    public Camera camera = new Camera(spawnPos, new Vector3f(0, 0, 0));
+    private static final Vector3f spawnPos = new Vector3f(8, 50, 0);
+
+    public static Camera camera = new Camera(spawnPos, new Vector3f(0, 0, 0));
 
     public void start() {
         game = new Thread(this, "game");
@@ -54,12 +57,18 @@ public class Main implements Runnable {
 
     public void init() {
         window = new Window(WIDTH, HEIGHT, "Game");
-        shader = new Shader("/shaders/mainVertex.glsl", "/shaders/mainFragment.glsl");
-
-        renderer = new Renderer(window, shader);
         window.setBackgroundColor(0.5f, 0.7f, 1.0f);
         window.create();
+
+        shader = new Shader("/shaders/mainVertex.glsl", "/shaders/mainFragment.glsl");
+        uiShader = new Shader("/shaders/guiVertex.glsl", "/shaders/guiFragment.glsl");
+
+        renderer = new Renderer(window, shader);
+        guiRenderer = new GuiRenderer(window, uiShader);
+
         shader.create();
+        uiShader.create();
+
         renderer.init();
         debugRenderer.init(window);
         PhysicsManager.init(camera);
@@ -89,6 +98,8 @@ public class Main implements Runnable {
         camera.update(looking, PhysicsManager);
         camera.setFirstMouse(!looking);
 
+        guiRenderer.tick(deltaTime);
+
         eventListenerManager.tick();
         window.mouseState(looking);
         PhysicsManager.tick(deltaTime);
@@ -97,18 +108,36 @@ public class Main implements Runnable {
     private void render() {
         GL11.glClear(GL11.GL_COLOR_BUFFER_BIT | GL11.GL_DEPTH_BUFFER_BIT);
 
+        GL11.glEnable(GL11.GL_DEPTH_TEST);
+        GL11.glEnable(GL11.GL_CULL_FACE);
+        GL11.glCullFace(GL11.GL_BACK);
+        GL11.glDepthMask(true);
+
         MeshManager.render(renderer, camera);
 
         if (doDebugRendering) {
             PhysicsManager.render(debugRenderer);
         }
 
+        GL11.glDisable(GL11.GL_DEPTH_TEST);
+        GL11.glDisable(GL11.GL_CULL_FACE);
+        GL11.glDepthMask(false);
+        GL11.glEnable(GL11.GL_BLEND);
+        GL11.glBlendFunc(GL11.GL_SRC_ALPHA, GL11.GL_ONE_MINUS_SRC_ALPHA);
+
+        guiRenderer.render();
+
+        GL11.glDepthMask(true);
+        GL11.glDisable(GL11.GL_BLEND);
+        GL11.glEnable(GL11.GL_DEPTH_TEST);
+        GL11.glEnable(GL11.GL_CULL_FACE);
+
         debugRenderer.clear();
         window.swapBuffers();
 
         MeshManager.processPendingDestructions();
-
     }
+
 
     private void close() {
         window.destroy();

@@ -1,7 +1,7 @@
 package engine.objects.settings;
 
 import engine.graphics.Material;
-import engine.maths.Vector3f;
+import engine.math.Vector3f;
 
 public class ParticleEmitterSettings extends ObjectSettings{
     public Material material;

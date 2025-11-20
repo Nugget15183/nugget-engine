@@ -1,9 +1,9 @@
 package engine.graphics;
 
 import engine.io.Window;
-import engine.maths.Matrix4f;
-import engine.maths.Vector3f;
-import engine.maths.Vector4f;
+import engine.math.Matrix4f;
+import engine.math.Vector3f;
+import engine.math.Vector4f;
 import engine.objects.Camera;
 import org.lwjgl.opengl.GL11;
 import org.lwjgl.opengl.GL15;

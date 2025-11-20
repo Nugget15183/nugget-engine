@@ -1,10 +1,9 @@
 package engine.graphics;
 
-import engine.maths.Vector3f;
-import engine.maths.Vector4f;
+import engine.math.Vector3f;
+import engine.math.Vector4f;
 import org.lwjgl.opengl.GL11;
 import org.lwjgl.opengl.GL13;
-import org.lwjgl.stb.STBImage;
 import org.lwjgl.system.MemoryStack;
 import org.lwjgl.system.MemoryUtil;
 

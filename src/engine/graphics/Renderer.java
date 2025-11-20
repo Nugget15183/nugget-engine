@@ -1,13 +1,13 @@
 package engine.graphics;
 
-import engine.maths.Vector3f;
+import engine.math.Vector3f;
 import org.lwjgl.opengl.GL11;
 import org.lwjgl.opengl.GL13;
 import org.lwjgl.opengl.GL15;
 import org.lwjgl.opengl.GL30;
 
 import engine.io.Window;
-import engine.maths.Matrix4f;
+import engine.math.Matrix4f;
 import engine.objects.Camera;
 import engine.objects.GameObject;
 

@@ -2,11 +2,10 @@ package engine.graphics;
 
 import java.nio.FloatBuffer;
 import java.nio.IntBuffer;
-import java.util.ArrayList;
 
-import engine.maths.Ray;
-import engine.maths.Vector2f;
-import engine.maths.Vector3f;
+import engine.math.Ray;
+import engine.math.Vector2f;
+import engine.math.Vector3f;
 import engine.objects.GameObject;
 import org.lwjgl.opengl.GL11;
 import org.lwjgl.opengl.GL15;

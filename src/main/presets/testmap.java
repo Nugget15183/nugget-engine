@@ -1,20 +1,21 @@
 package main.presets;
 
 import engine.graphics.Material;
-import engine.io.ModelLoader;
-import engine.maths.Vector3f;
-import engine.maths.Vector4f;
+import engine.gui.GuiItem;
+import engine.gui.GuiRenderer;
+import engine.math.Vector2f;
+import engine.math.Vector3f;
+import engine.math.Vector4f;
 import engine.objects.GameObject;
 import engine.objects.settings.ObjectSettings;
 import engine.objects.ParticleEmitter;
-import engine.objects.settings.ParticleEmitterSettings;
 import main.Managers.MeshManager;
-import main.Managers.Physics;
 
 public class testmap {
     public static ParticleEmitter testEmitter = null;
 
     public static void load() {
+
         Material gm = new Material(new Vector4f(0.5f,0.5f,0.5f,1f));
 
         GameObject monke = MeshManager.instantiateMesh("models/models/monkey.obj",
@@ -46,7 +47,6 @@ public class testmap {
                 ),
                 GameObject.class
         );
-
         /*
         ParticleEmitter particleEmitter = MeshManager.instantiateMesh("models/models/cube.obj",
                 new ParticleEmitterSettings(
@@ -74,5 +74,15 @@ public class testmap {
         particleEmitter.start();
 
          */
+
+        GuiItem testitem = new GuiItem(
+                new Vector2f(0f, 0f),
+                new Vector2f(0.2f, 0.2f),
+                new Material("textures/choco.png")
+        );
+
+        testitem.getMaterial().create();
+
+        GuiRenderer.guiItems.add(testitem);
     }
 }

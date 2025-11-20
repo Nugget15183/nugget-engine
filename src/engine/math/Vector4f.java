@@ -1,4 +1,4 @@
-package engine.maths;
+package engine.math;
 
 public class Vector4f {
     public float x, y, z, w;

@@ -4,7 +4,7 @@ import main.Managers.Physics;
 import org.lwjgl.glfw.GLFW;
 
 import engine.io.Input;
-import engine.maths.Vector3f;
+import engine.math.Vector3f;
 
 public class Camera {
     private Vector3f position, rotation;

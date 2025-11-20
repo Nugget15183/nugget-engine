@@ -6,8 +6,8 @@ import org.lwjgl.glfw.GLFWWindowSizeCallback;
 import org.lwjgl.opengl.GL;
 import org.lwjgl.opengl.GL11;
 
-import engine.maths.Matrix4f;
-import engine.maths.Vector3f;
+import engine.math.Matrix4f;
+import engine.math.Vector3f;
 
 public class Window {
 	private int width, height;

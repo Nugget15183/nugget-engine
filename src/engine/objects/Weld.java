@@ -1,6 +1,6 @@
 package engine.objects;
 
-import engine.maths.Vector3f;
+import engine.math.Vector3f;
 
 public class Weld {
     public GameObject p1 = null;

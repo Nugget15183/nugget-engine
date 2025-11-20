@@ -2,13 +2,14 @@ package engine.graphics;
 
 import java.nio.FloatBuffer;
 
+import engine.math.Vector4f;
 import org.lwjgl.opengl.GL11;
 import org.lwjgl.opengl.GL20;
 import org.lwjgl.system.MemoryUtil;
 
-import engine.maths.Matrix4f;
-import engine.maths.Vector2f;
-import engine.maths.Vector3f;
+import engine.math.Matrix4f;
+import engine.math.Vector2f;
+import engine.math.Vector3f;
 import engine.utils.FileUtils;
 
 public class Shader {
@@ -65,6 +66,10 @@ public class Shader {
 	public void setUniform(String name, float value) {
 		GL20.glUniform1f(getUniformLocation(name), value);
 	}
+
+    public void setUniform(String name, Vector4f value) {
+        GL20.glUniform4f(getUniformLocation(name), value.x, value.y, value.z, value.w);
+    }
 
 	public void setUniform(String name, int value) {
 		GL20.glUniform1i(getUniformLocation(name), value);

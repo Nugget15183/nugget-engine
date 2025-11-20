@@ -2,7 +2,7 @@ package engine.objects;
 
 import engine.graphics.Mesh;
 import engine.graphics.Vertex;
-import engine.maths.Vector3f;
+import engine.math.Vector3f;
 
 public class AABB {
     public Vector3f min;

@@ -1,7 +1,7 @@
 package engine.objects;
 
 import engine.graphics.Mesh;
-import engine.maths.Vector3f;
+import engine.math.Vector3f;
 import engine.objects.settings.ObjectSettings;
 
 import java.util.ArrayList;

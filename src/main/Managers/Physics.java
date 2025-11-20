@@ -1,8 +1,8 @@
 package main.Managers;
 
 import engine.graphics.DebugRenderer;
-import engine.maths.Vector3f;
-import engine.maths.Vector4f;
+import engine.math.Vector3f;
+import engine.math.Vector4f;
 import engine.objects.*;
 
 import java.util.ArrayList;
