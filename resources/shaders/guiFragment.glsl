@@ -1,10 +1,12 @@
 #version 330 core
 
 in vec2 fragTexCoord;
-uniform sampler2D textureSampler;
+out vec4 fragColor;
 
-out vec4 FragColor;
+uniform sampler2D textureSampler;
+uniform vec4 tint;
 
 void main() {
-    FragColor = texture(textureSampler, fragTexCoord);
+    vec4 texColor = texture(textureSampler, fragTexCoord);
+    fragColor = texColor* tint;
 }

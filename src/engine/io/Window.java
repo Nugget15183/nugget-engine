@@ -22,7 +22,9 @@ public class Window {
 	private boolean isFullscreen;
 	private int[] windowPosX = new int[1], windowPosY = new int[1];
 	private Matrix4f projection;
-	
+    public long textCursor;
+    public long defaultCursor;
+
 	public Window(int width, int height, String title) {
 		this.width = width;
 		this.height = height;
@@ -59,6 +61,8 @@ public class Window {
 		GLFW.glfwSwapInterval(1);
 		
 		time = System.currentTimeMillis();
+        textCursor = GLFW.glfwCreateStandardCursor(GLFW.GLFW_IBEAM_CURSOR);
+        defaultCursor = GLFW.glfwCreateStandardCursor(GLFW.GLFW_ARROW_CURSOR);
 	}
 	
 	private void createCallbacks() {
@@ -107,6 +111,9 @@ public class Window {
 		GLFW.glfwWindowShouldClose(window);
 		GLFW.glfwDestroyWindow(window);
 		GLFW.glfwTerminate();
+
+        GLFW.glfwDestroyCursor(textCursor);
+        GLFW.glfwDestroyCursor(defaultCursor);
 	}
 	
 	public void setBackgroundColor(float r, float g, float b) {

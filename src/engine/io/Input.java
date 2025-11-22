@@ -13,9 +13,9 @@ import java.util.concurrent.ScheduledExecutorService;
 
 public class Input {
 	static ScheduledExecutorService executorService = Executors.newSingleThreadScheduledExecutor();
-	private static boolean[] keys = new boolean[GLFW.GLFW_KEY_LAST];
+	public static boolean[] keys = new boolean[GLFW.GLFW_KEY_LAST];
 	private static boolean[] buttons = new boolean[GLFW.GLFW_MOUSE_BUTTON_LAST];
-	private static double mouseX, mouseY;
+	public static double mouseX, mouseY;
 	private static double scrollX, scrollY;
 	
 	private GLFWKeyCallback keyboard;

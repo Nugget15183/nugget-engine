@@ -1,12 +1,18 @@
 package main.events;
 
+import main.Managers.EventListenerManager;
+
 public class EventListener {
-    private Runnable callback;
+    public Runnable callback;
     public EventListener(Runnable callback) {
         this.callback = callback;
     }
 
     public void tick() {
-        //child listeners run checks here
+
+    }
+
+    public void destroy() {
+        EventListenerManager.listeners.remove(this);
     }
 }

@@ -1,14 +1,15 @@
 package main.presets;
 
 import engine.graphics.Material;
-import engine.gui.GuiItem;
-import engine.gui.GuiRenderer;
+import engine.gui.*;
+import engine.gui.text.FontAtlas;
 import engine.math.Vector2f;
 import engine.math.Vector3f;
 import engine.math.Vector4f;
 import engine.objects.GameObject;
 import engine.objects.settings.ObjectSettings;
 import engine.objects.ParticleEmitter;
+import engine.utils.FileUtils;
 import main.Managers.MeshManager;
 
 public class testmap {
@@ -75,13 +76,45 @@ public class testmap {
 
          */
 
-        GuiItem testitem = new GuiItem(
+        GuiButton testitem = new GuiButton(
                 new Vector2f(0f, 0f),
                 new Vector2f(0.2f, 0.2f),
-                new Material("textures/choco.png")
+                new Material("textures/choco.png", new Vector4f(1.0f, 1.0f, 1.0f, 0.5f)),
+                new Vector2f(0.22f,0.22f),
+                true,
+                true
         );
 
         testitem.getMaterial().create();
+
+
+        Material fontMaterial = new Material("textures/Sans Mono.png");
+        fontMaterial.create();
+
+        FontAtlas atlas = new FontAtlas(fontMaterial, "textures/Sans Mono.png", 16, 16);
+
+        /*
+        GuiText t = new GuiText(
+                new Vector2f(0f, 0.5f),
+                0.04f,
+                atlas,
+                "TEST TEST 1234!"
+        );
+
+        GuiRenderer.guiItems.add(t);
+
+         */
+
+        GuiTextBox txb = new GuiTextBox(
+                new Vector2f(0f, 0.5f),
+                new Vector2f(0.2f, 0.2f),
+                new Material(new Vector4f(0f,0f,0f,0.5f)),
+                1f,
+                atlas,
+                "This is a test textbox! Hello world!"
+        );
+
+        GuiRenderer.guiItems.add(txb);
 
         GuiRenderer.guiItems.add(testitem);
     }

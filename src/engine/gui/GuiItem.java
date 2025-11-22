@@ -4,9 +4,27 @@ import engine.graphics.Material;
 import engine.math.Vector2f;
 
 public class GuiItem {
-    private Vector2f position;
-    private Vector2f size;
+    public Vector2f position;
+    public Vector2f size;
     private Material material;
+
+    private boolean isTransparent = false;
+
+    public void setTransparent(boolean transparent) {
+        this.isTransparent = transparent;
+    }
+
+    public boolean isTransparent() {
+        return isTransparent;
+    }
+
+    public boolean hoveringLast = false;
+
+    public int getZ() {
+        return z;
+    }
+
+    public int z = 0;
 
     public GuiItem(Vector2f position, Vector2f size, Material material) {
         this.position = position;
@@ -22,8 +40,21 @@ public class GuiItem {
 
     }
 
-    public void onHover() { }
-    public void onClick() { }
-    public void onMouseDown() { }
-    public void onMouseUp() { }
+    public void onHover() {}
+
+    public void onMouseDown() {}
+
+    public void onMouseUp() {}
+
+    public void onHoverEnd() {}
+
+    public void render() {}
+
+    public void onSelect() {
+
+    }
+
+    public void onDeselect() {
+
+    }
 }

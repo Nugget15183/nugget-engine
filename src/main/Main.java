@@ -2,6 +2,7 @@ package main;
 
 import engine.graphics.DebugRenderer;
 import engine.gui.GuiRenderer;
+import engine.math.Vector2f;
 import main.Managers.EventListenerManager;
 import main.Managers.MeshManager;
 import main.Managers.Physics;
@@ -16,26 +17,28 @@ import engine.math.Vector3f;
 import engine.objects.Camera;
 import org.lwjgl.opengl.GL11;
 
+import java.awt.*;
+
 public class Main implements Runnable {
     public Thread game;
-    public Window window;
+    public static Window window;
     public Renderer renderer;
     public Shader shader;
     public Shader uiShader;
     public GuiRenderer guiRenderer;
 
-    public final int WIDTH = 1280, HEIGHT = 760;
+    public static final int WIDTH = 1280, HEIGHT = 760;
 
     float lastTime = System.nanoTime() / 1_000_000_000.0f;
     public static boolean looking = true;
     public static boolean doDebugRendering = false;
     public boolean hasLoaded = false;
+    public static boolean simulating = false;
 
     public MeshManager meshManager = new MeshManager();
     public EventListenerManager eventListenerManager = new EventListenerManager();
     public DebugRenderer debugRenderer = new DebugRenderer();
     public Physics PhysicsManager = new Physics();
-
 
     private static final Vector3f spawnPos = new Vector3f(8, 50, 0);
 
@@ -95,6 +98,7 @@ public class Main implements Runnable {
 
         window.update();
 
+
         camera.update(looking, PhysicsManager);
         camera.setFirstMouse(!looking);
 
@@ -102,7 +106,10 @@ public class Main implements Runnable {
 
         eventListenerManager.tick();
         window.mouseState(looking);
-        PhysicsManager.tick(deltaTime);
+
+        if(simulating) {
+            PhysicsManager.tick(deltaTime);
+        }
     }
 
     private void render() {
@@ -138,7 +145,6 @@ public class Main implements Runnable {
         MeshManager.processPendingDestructions();
     }
 
-
     private void close() {
         window.destroy();
         shader.destroy();
@@ -149,6 +155,8 @@ public class Main implements Runnable {
 
     private void onLoad() {
         testmap.load();
+
+        simulating = true;
     }
 
     public static void onKeyPress(int key, int scancode,int action, int mods) {
@@ -160,6 +168,12 @@ public class Main implements Runnable {
     }
 
     public static void onMousePress(int key,int action, int mods) {
+        if(key == GLFW.GLFW_MOUSE_BUTTON_LEFT && action == GLFW.GLFW_PRESS) {
+
+        }
+    }
+
+    public static void onMouseMove() {
 
     }
 

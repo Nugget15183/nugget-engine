@@ -1,5 +1,7 @@
 package engine.math;
 
+import engine.utils.MathUtil;
+
 public class Vector3f {
 	public float x, y, z;
 	
@@ -78,9 +80,9 @@ public class Vector3f {
 
     public static Vector3f lerp(Vector3f vector1, Vector3f vector2, float t) {
         Vector3f ret = new Vector3f(
-                util.lerp(vector1.x, vector2.x, t),
-                util.lerp(vector1.y, vector2.y, t),
-                util.lerp(vector1.z, vector2.z, t)
+                MathUtil.lerp(vector1.x, vector2.x, t),
+                MathUtil.lerp(vector1.y, vector2.y, t),
+                MathUtil.lerp(vector1.z, vector2.z, t)
         );
 
         return ret;

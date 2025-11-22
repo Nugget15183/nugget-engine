@@ -1,6 +1,8 @@
-package engine.math;
+package engine.utils;
 
-public class util {
+import engine.math.Vector3f;
+
+public class MathUtil {
     public static float lerp(float a, float b, float t) {
         return a + (b - a) * t;
     }
